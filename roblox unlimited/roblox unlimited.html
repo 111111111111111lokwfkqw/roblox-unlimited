@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlimited Executor - Best Roblox Script Executor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0f;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 50px;
+            background: rgba(15, 15, 25, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(0, 200, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d4ff, #0099ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 200, 255, 0.5);
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #0099ff);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::before {
+            width: 80%;
+        }
+
+        nav a:hover {
+            background: rgba(0, 200, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 200, 255, 0.1), transparent);
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00d4ff, #0099ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(0, 200, 255, 0.5);
+            }
+            to {
+                text-shadow: 0 0 40px rgba(0, 200, 255, 0.8), 0 0 60px rgba(123, 47, 247, 0.6);
+            }
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #aaa;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .download-section {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0, 200, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 200, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #00ff88, #00cc66);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.6);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 80px 20px;
+        }
+
+        .feature-card {
+            background: rgba(15, 15, 25, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(0, 200, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 200, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 200, 255, 0.6);
+            box-shadow: 0 20px 50px rgba(0, 200, 255, 0.3);
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #00d4ff;
+        }
+
+        .feature-card p {
+            color: #bbb;
+            line-height: 1.8;
+        }
+
+        .scripts-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .scripts-section h2 {
+            font-size: 48px;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .scripts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .script-card {
+            background: rgba(15, 15, 25, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(123, 47, 247, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .script-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(123, 47, 247, 0.8);
+            box-shadow: 0 15px 40px rgba(123, 47, 247, 0.4);
+        }
+
+        .script-card h4 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #7b2ff7;
+        }
+
+        .script-card p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        footer {
+            background: rgba(15, 15, 25, 0.9);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid rgba(0, 200, 255, 0.3);
+            margin-top: 80px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #00d4ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #7b2ff7;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <header>
+        <div class="logo">⚡ UNLIMITED EXECUTOR</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#download">Download</a>
+            <a href="#scripts">Scripts</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="hero" id="home">
+            <h1>Unlimited Executor V1.2.65</h1>
+            <p>The most powerful and advanced Roblox script executor ever created! UNC Level 7 system with full support for all scripts. Fast, secure, and constantly updated for a professional gaming experience.</p>
+            
+            <div class="download-section">
+                <a href="https://gofile.io/d/RUl1zE" class="btn btn-primary" target="_blank">
+                    <span>⬇️</span>
+                    <span>Download V1.2.65</span>
+                </a>
+                <a href="#" class="btn btn-secondary">
+                    <span>📦</span>
+                    <span>Download DLL</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="feature-card">
+                <h3>🚀 Lightning Fast Performance</h3>
+                <p>Optimized execution engine with UNC Level 7 technology ensures scripts run at maximum speed and efficiency without any delays or performance drops.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔒 100% Secure & Safe</h3>
+                <p>Advanced protection system with full encryption to keep you safe from bans. Tested by thousands of users worldwide without any issues.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎮 Universal Game Support</h3>
+                <p>Works with Da Hood, Blox Fruits, Arsenal, Jailbreak, Murder Mystery, Adopt Me, and all popular Roblox games without exception.</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚡ Instant Updates</h3>
+                <p>Our team works around the clock to update the executor immediately after any Roblox update. You'll never have to wait!</p>
+            </div>
+            <div class="feature-card">
+                <h3>💎 Professional Interface</h3>
+                <p>Modern and user-friendly design with an advanced code editor supporting auto-completion and intelligent syntax highlighting.</p>
+            </div>
+            <div class="feature-card">
+                <h3>📚 Massive Script Library</h3>
+                <p>Built-in library containing over 500 ready-to-use scripts with search, save, and favorites capabilities.</p>
+            </div>
+        </section>
+
+        <section class="scripts-section" id="scripts">
+            <h2>Most Popular Supported Scripts</h2>
+            <div class="scripts-grid">
+                <div class="script-card">
+                    <h4>🔫 Da Hood Script</h4>
+                    <p>Powerful Da Hood script with ESP, Aimbot, Silent Aim, and all professional features</p>
+                </div>
+                <div class="script-card">
+                    <h4>🍎 Blox Fruits Script</h4>
+                    <p>Best script for fast progression with Auto Farm, Boss Farm, Devil Fruit Finder</p>
+                </div>
+                <div class="script-card">
+                    <h4>🎯 Arsenal Script</h4>
+                    <p>Legendary Arsenal script with precise Aimbot, ESP, Triggerbot, and No Recoil</p>
+                </div>
+                <div class="script-card">
+                    <h4>🚔 Jailbreak Script</h4>
+                    <p>Auto Rob, Teleports, ESP, Infinite Nitro, and hack all stores</p>
+                </div>
+                <div class="script-card">
+                    <h4>🔪 Murder Mystery 2</h4>
+                    <p>ESP for Murderer and Sheriff, Coin Farm, Trade Scam Protection</p>
+                </div>
+                <div class="script-card">
+                    <h4>🐾 Adopt Me Script</h4>
+                    <p>Auto Farm Eggs, Duplication Glitch, Pet Age Farm, Trade Tools</p>
+                </div>
+                <div class="script-card">
+                    <h4>⚔️ Anime Fighting Script</h4>
+                    <p>Auto Train, Quest Farm, Boss Killer, Stats Tracker</p>
+                </div>
+                <div class="script-card">
+                    <h4>🏃 Speed Hub X</h4>
+                    <p>Comprehensive hub supporting over 200 games with a unique interface</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <h3>📖 How to Use</h3>
+                <p>1. Download the executor from the link above<br>
+                2. Extract the files<br>
+                3. Run Unlimited Executor as administrator<br>
+                4. Open Roblox and any game<br>
+                5. Click Inject then Execute<br>
+                6. Enjoy playing!</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚠️ System Requirements</h3>
+                <p>• Windows 10/11 (64-bit)<br>
+                • RAM: 4GB minimum<br>
+                • Processor: Intel i3 or better<br>
+                • .NET Framework 4.8<br>
+                • Stable internet connection<br>
+                • Temporarily disable antivirus</p>
+            </div>
+            <div class="feature-card">
+                <h3>💬 Technical Support</h3>
+                <p>Encountered an issue? Our support team is ready to help you 24/7 via Discord, Telegram, or email. We respond within minutes!</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#">Discord</a>
+            <a href="#">YouTube</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <p style="color: #666; margin-top: 20px;">
+            © 2025 Unlimited Executor - All Rights Reserved | Designed with ❤️ for the Roblox Community
+        </p>
+        <p style="color: #888; font-size: 13px; margin-top: 10px;">
+            Warning: Using scripts may result in account bans. Use at your own risk.
+        </p>
+    </footer>
+
+    <script>
+        // Canvas setup for interactive particles
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 100;
+        let mouse = { x: null, y: null, radius: 150 };
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 2 - 1;
+                this.speedY = Math.random() * 2 - 1;
+                this.color = `rgba(${Math.random() * 100}, ${Math.random() * 100 + 155}, 255, 0.8)`;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+
+                // Mouse interaction
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < mouse.radius) {
+                    const angle = Math.atan2(dy, dx);
+                    const force = (mouse.radius - distance) / mouse.radius;
+                    this.x -= Math.cos(angle) * force * 5;
+                    this.y -= Math.sin(angle) * force * 5;
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Initialize particles
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        // Connect particles
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 120) {
+                        ctx.strokeStyle = `rgba(0, 200, 255, ${1 - distance / 120})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Mouse move event
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        // Resize canvas
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
